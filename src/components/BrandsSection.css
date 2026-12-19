@@ -23,7 +23,62 @@
 .brands-subtitle {
   font-size: 15px;
   color: var(--text);
-  margin: 0 0 40px;
+  margin: 0 0 12px;
+}
+
+.brands-marquee {
+  overflow: hidden;
+  margin-bottom: 28px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb, 0, 229, 255), 0.12) 20%, rgba(var(--accent-rgb, 0, 229, 255), 0.18) 50%, rgba(var(--accent-rgb, 0, 229, 255), 0.12) 80%, transparent);
+  border-top: 1px solid rgba(var(--accent-rgb, 0, 229, 255), 0.25);
+  border-bottom: 1px solid rgba(var(--accent-rgb, 0, 229, 255), 0.25);
+  padding: 10px 0;
+  position: relative;
+}
+
+.brands-marquee::before,
+.brands-marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.brands-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg), transparent);
+}
+
+.brands-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg), transparent);
+}
+
+.brands-marquee span {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(var(--accent-rgb, 0, 229, 255), 0.5);
+  animation: marqueeScroll 10s linear infinite;
+}
+
+.brands-marquee span::before {
+  content: '👇 ';
+}
+
+.brands-marquee span::after {
+  content: ' 👇';
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
 }
 
 .brands-grid {
@@ -97,6 +152,188 @@
 
 .brand-card:hover .brand-label {
   color: var(--text-h);
+}
+
+.brand-card {
+  cursor: pointer;
+}
+
+/* Modal */
+.brand-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: modalFadeIn 0.25s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes bikeCardIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.brand-modal {
+  background: var(--bg-card, #1a1a2e);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-modal-header {
+  position: relative;
+  padding: 28px 24px 20px;
+  overflow: hidden;
+}
+
+.brand-modal-header-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 120% 100% at 50% -20%, rgba(var(--modal-accent-rgb, 0, 229, 255), 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.brand-modal-header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(var(--modal-accent-rgb, 0, 229, 255), 0.12);
+  border: 1px solid rgba(var(--modal-accent-rgb, 0, 229, 255), 0.2);
+  color: rgb(var(--modal-accent-rgb, 0, 229, 255));
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+
+.brand-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.brand-modal-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: var(--text-h);
+  transform: scale(1.05);
+}
+
+.brand-modal-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-h);
+  margin: 0 0 4px;
+  letter-spacing: -0.3px;
+}
+
+.brand-modal-subtitle {
+  font-size: 13px;
+  color: var(--text);
+  margin: 0;
+  opacity: 0.5;
+}
+
+.brand-modal-body {
+  padding: 4px 16px 16px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bike-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  animation: bikeCardIn 0.3s ease both;
+}
+
+.bike-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.bike-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(var(--modal-accent-rgb, 0, 229, 255), 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: rgb(var(--modal-accent-rgb, 0, 229, 255));
+}
+
+.bike-card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bike-card-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.oil-grade {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(var(--modal-accent-rgb, 0, 229, 255));
+  opacity: 0.85;
 }
 
 @media (max-width: 1024px) {

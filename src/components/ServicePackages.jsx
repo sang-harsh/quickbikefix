@@ -2,7 +2,7 @@ import { useState } from 'react'
 import PropTypes from 'prop-types'
 import './ServicePackages.css'
 
-const WHATSAPP_NUMBER = '919766145714'
+import { WHATSAPP_NUMBER } from '../constants'
 
 const BIKE_OPTIONS = [
   { key: '100cc',       label: '100 CC' },

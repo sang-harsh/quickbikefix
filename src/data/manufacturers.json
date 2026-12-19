@@ -1,0 +1,109 @@
+{
+  "manufacturers": [
+    {
+      "name": "Hero",
+      "bikes": [
+        { "model": "Splendor Plus", "engine_oil_grade": "10W-30 JASO MA2" },
+        { "model": "HF Deluxe", "engine_oil_grade": "10W-30 JASO MA2" },
+        { "model": "Passion Plus", "engine_oil_grade": "10W-30 JASO MA2" },
+        { "model": "Glamour", "engine_oil_grade": "10W-30 JASO MA2" },
+        { "model": "Super Splendor", "engine_oil_grade": "10W-30 JASO MA2" },
+        { "model": "Xtreme 160R 4V", "engine_oil_grade": "10W-40 JASO MA2" },
+        { "model": "Xtreme 200S 4V", "engine_oil_grade": "10W-40 JASO MA2" },
+        { "model": "XPulse 200 4V", "engine_oil_grade": "10W-40 JASO MA2" },
+        { "model": "Mavrick 440", "engine_oil_grade": "10W-50 API SN, JASO MA2" }
+      ]
+    },
+    {
+      "name": "Honda",
+      "bikes": [
+        { "model": "CB Shine", "engine_oil_grade": "10W-30 JASO MA" },
+        { "model": "SP 125", "engine_oil_grade": "10W-30 JASO MA" },
+        { "model": "Unicorn", "engine_oil_grade": "10W-30 JASO MA" },
+        { "model": "CB350 / H'ness CB350", "engine_oil_grade": "10W-30 API SJ or higher, JASO MA" },
+        { "model": "CB350RS", "engine_oil_grade": "10W-30 API SJ or higher, JASO MA" },
+        { "model": "CB650R", "engine_oil_grade": "10W-30 / 10W-40 API SG or higher, JASO MA" }
+      ]
+    },
+    {
+      "name": "Bajaj",
+      "bikes": [
+        { "model": "Platina 100 / 110", "engine_oil_grade": "20W-50 API SM (or 10W-40 semi-synthetic)" },
+        { "model": "CT 110X", "engine_oil_grade": "20W-50 API SM" },
+        { "model": "Pulsar 125 / 150", "engine_oil_grade": "20W-50 API SM / JASO MA2" },
+        { "model": "Pulsar NS160 / N160", "engine_oil_grade": "10W-50 / 20W-50 API SN, JASO MA2" },
+        { "model": "Pulsar NS200 / RS200", "engine_oil_grade": "10W-50 API SN, JASO MA2" },
+        { "model": "Dominar 250 / 400", "engine_oil_grade": "10W-50 API SN, JASO MA2" },
+        { "model": "Avenger Street / Cruise 160/220", "engine_oil_grade": "20W-50 API SM, JASO MA2" },
+        { "model": "Bajaj Freedom 125", "engine_oil_grade": "10W-30 / 20W-40 JASO MA2" }
+      ]
+    },
+    {
+      "name": "Yamaha",
+      "bikes": [
+        { "model": "FZ-S Fi V4", "engine_oil_grade": "10W-40 API SJ or higher, JASO MA2" },
+        { "model": "MT-15 V2", "engine_oil_grade": "10W-40 API SN, JASO MA2" },
+        { "model": "R15 V4 / R15S", "engine_oil_grade": "10W-40 API SN, JASO MA2" },
+        { "model": "FZ-X", "engine_oil_grade": "10W-40 API SJ or higher, JASO MA2" }
+      ]
+    },
+    {
+      "name": "TVS",
+      "bikes": [
+        { "model": "Radeon", "engine_oil_grade": "10W-30 / 20W-40 JASO MA2" },
+        { "model": "Sport", "engine_oil_grade": "10W-30 / 20W-40 JASO MA2" },
+        { "model": "Apache RTR 160 2V/4V", "engine_oil_grade": "10W-30 / 10W-40 API SN, JASO MA2" },
+        { "model": "Apache RTR 200 4V", "engine_oil_grade": "10W-50 API SN, JASO MA2" },
+        { "model": "Apache RR 310", "engine_oil_grade": "15W-50 API SN, JASO MA2" },
+        { "model": "Ronin", "engine_oil_grade": "10W-30 / 10W-40 API SN, JASO MA2" }
+      ]
+    },
+    {
+      "name": "Royal Enfield",
+      "bikes": [
+        { "model": "Hunter 350", "engine_oil_grade": "15W-50 API CI-4 / SN, JASO MA2" },
+        { "model": "Classic 350 (J-Series)", "engine_oil_grade": "15W-50 API CI-4 / SN, JASO MA2" },
+        { "model": "Meteor 350", "engine_oil_grade": "15W-50 API CI-4 / SN, JASO MA2" },
+        { "model": "Bullet 350", "engine_oil_grade": "15W-50 API CI-4 / SN, JASO MA2" },
+        { "model": "Interceptor 650 / Continental GT 650", "engine_oil_grade": "10W-50 API SN, JASO MA2" },
+        { "model": "Super Meteor 650", "engine_oil_grade": "10W-50 API SN, JASO MA2" },
+        { "model": "Himalayan 450", "engine_oil_grade": "10W-50 API SN, JASO MA2" },
+        { "model": "Shotgun 650", "engine_oil_grade": "10W-50 API SN, JASO MA2" }
+      ]
+    },
+    {
+      "name": "KTM",
+      "bikes": [
+        { "model": "Duke 125 / 200 / 250 / 390", "engine_oil_grade": "15W-50 / 10W-50 Fully Synthetic (API SN, JASO MA2)" },
+        { "model": "RC 125 / 200 / 390", "engine_oil_grade": "15W-50 / 10W-50 Fully Synthetic (API SN, JASO MA2)" },
+        { "model": "Adventure 250 / 390", "engine_oil_grade": "15W-50 / 10W-50 Fully Synthetic (API SN, JASO MA2)" }
+      ]
+    },
+    {
+      "name": "Suzuki",
+      "bikes": [
+        { "model": "Gixxer 150 / Gixxer SF", "engine_oil_grade": "10W-40 API SL / SN, JASO MA2" },
+        { "model": "Gixxer 250 / Gixxer SF 250", "engine_oil_grade": "10W-40 API SN, JASO MA2" },
+        { "model": "V-Strom SX 250", "engine_oil_grade": "10W-40 API SN, JASO MA2" }
+      ]
+    },
+    {
+      "name": "Kawasaki",
+      "bikes": [
+        { "model": "Ninja 300", "engine_oil_grade": "10W-40 / 10W-50 API SG/SH/SJ/SL/SM with JASO MA/MA2" },
+        { "model": "Ninja 400", "engine_oil_grade": "10W-40 API SJ, SL, SM, or SN with JASO MA, MA2" },
+        { "model": "W175", "engine_oil_grade": "10W-40 JASO MA2" },
+        { "model": "Z900", "engine_oil_grade": "10W-40 / 10W-50 API SN, JASO MA2" },
+        { "model": "Versys 650", "engine_oil_grade": "10W-40 API SG/SH/SJ/SL/SM, JASO MA2" }
+      ]
+    },
+    {
+      "name": "Jawa",
+      "bikes": [
+        { "model": "Jawa 42 / Jawa 42 Bobber", "engine_oil_grade": "15W-50 API SN, JASO MA2" },
+        { "model": "Jawa Classic (300/350)", "engine_oil_grade": "15W-50 API SN, JASO MA2" },
+        { "model": "Perak", "engine_oil_grade": "15W-50 API SN, JASO MA2" }
+      ]
+    }
+  ]
+}

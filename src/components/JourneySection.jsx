@@ -57,7 +57,7 @@ export default function JourneySection() {
   return (
     <section className="journey-section">
       <div className="journey-inner">
-        <h2 className="journey-title">Your Journey with Us</h2>
+        <h2 className="journey-title section-title">Your Journey with Us</h2>
         <p className="journey-subtitle">Simple, hassle-free bike service in 4 easy steps</p>
 
         <div className="journey-steps">

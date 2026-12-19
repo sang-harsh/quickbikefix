@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './BrandsSection.css'
+import manufacturersData from '../data/manufacturers.json'
 
 const BRANDS = [
   {
@@ -134,17 +135,35 @@ const BRANDS = [
 ]
 
 export default function BrandsSection() {
+  const [selectedBrand, setSelectedBrand] = useState(null)
+
+  const openModal = (brandName) => {
+    const mfr = manufacturersData.manufacturers.find((m) => m.name === brandName)
+    if (mfr) {
+      setSelectedBrand({ ...mfr, accentRgb: BRANDS.find(b => b.name === brandName)?.accentRgb })
+    }
+  }
+
+  const closeModal = () => setSelectedBrand(null)
+
   return (
     <section id="brands-section" className="brands-section">
       <div className="brands-inner">
-        <h2 className="brands-title">Brands We Expertly Service</h2>
+        <h2 className="brands-title section-title">Brands We Expertly Service</h2>
         <p className="brands-subtitle">From everyday commuters to performance bikes — we&apos;ve got you covered</p>
+        <div className="brands-marquee">
+          <span>Click on the brands below to know recommended bike engine oil grades</span>
+        </div>
         <div className="brands-grid">
           {BRANDS.map((brand) => (
             <div
               key={brand.name}
               className="brand-card"
               style={{ '--brand-accent-rgb': brand.accentRgb }}
+              onClick={() => openModal(brand.name)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') openModal(brand.name) }}
             >
               <div className="brand-logo-wrap">
                 {brand.imgSrc ? (
@@ -161,6 +180,51 @@ export default function BrandsSection() {
           ))}
         </div>
       </div>
+
+      {selectedBrand && (
+        <div className="brand-modal-overlay" onClick={closeModal}>
+          <div
+            className="brand-modal"
+            style={{ '--modal-accent-rgb': selectedBrand.accentRgb }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="brand-modal-header">
+              <div className="brand-modal-header-glow" />
+              <div className="brand-modal-header-content">
+                <div className="brand-modal-badge">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+                  </svg>
+                  <span>{selectedBrand.bikes.length} Models</span>
+                </div>
+                <h3 className="brand-modal-title">{selectedBrand.name}</h3>
+              </div>
+              <button className="brand-modal-close" onClick={closeModal} aria-label="Close">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+
+            <div className="brand-modal-body">
+              {selectedBrand.bikes.map((bike, i) => (
+                <div key={bike.model} className="bike-card" style={{ animationDelay: `${i * 0.04}s` }}>
+                  <div className="bike-card-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/>
+                      <path d="M15 6l-3 5h4l-2 4"/><path d="M5.5 17.5h0L9 9h3"/>
+                    </svg>
+                  </div>
+                  <div className="bike-card-info">
+                    <span className="bike-card-name">{bike.model}</span>
+                    <span className="oil-grade">{bike.engine_oil_grade}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { useLocationContext } from '../context/LocationContext'
 import './BookingSection.css'
 
-const WHATSAPP_NUMBER = '919766145714'
+import { WHATSAPP_NUMBER } from '../constants'
 
 const BIKE_OPTIONS = [
   { key: '100cc',      label: '100 CC' },
@@ -122,7 +122,7 @@ export default function BookingSection({ packages, loading }) {
     <section id="book-now" className="booking-section">
       <div className="booking-inner">
         <div className="booking-header">
-          <h2 className="booking-title">Book Now</h2>
+          <h2 className="booking-title section-title">Book Now</h2>
           <p className="booking-subtitle">Choose your package, select your bike type, and confirm your address.</p>
         </div>
 

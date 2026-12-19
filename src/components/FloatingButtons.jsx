@@ -1,8 +1,8 @@
 import React from 'react'
 import './FloatingButtons.css'
 
-const PHONE_NUMBER = '919766145714'
-const WHATSAPP_URL = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent('Hi! I would like to book a bike service.')}`
+import { WHATSAPP_NUMBER, PHONE_NUMBER } from '../constants'
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi! I would like to book a bike service.')}`
 const CALL_URL = `tel:+${PHONE_NUMBER}`
 
 export default function FloatingButtons() {

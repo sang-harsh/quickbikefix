@@ -1,55 +1,23 @@
 .hero-new {
-  padding: 80px 40px 64px;
+  padding: 0 0 48px;
   background: var(--bg);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-tint-8) 0%, transparent 60%),
-    linear-gradient(180deg, var(--accent-tint-3) 0%, transparent 100%);
   text-align: center;
   position: relative;
   overflow: hidden;
   transition: background 0.3s ease;
 }
 
-.hero-new::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--accent-tint-3) 1px, transparent 1px),
-    linear-gradient(90deg, var(--accent-tint-3) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
-}
-
 .hero-new-inner {
-  max-width: 860px;
+  max-width: 100%;
   margin: 0 auto;
   position: relative;
   z-index: 1;
 }
 
-.hero-new-title {
-  font-size: 58px;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--text-h);
-  margin: 0 0 20px;
-  letter-spacing: -2px;
-}
-
-.hero-title-accent {
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 20px var(--accent-tint-30));
-}
-
-.hero-new-desc {
-  font-size: 18px;
-  color: var(--text);
-  line-height: 1.7;
-  margin: 0 0 36px;
+.hero-new-content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 40px 0;
 }
 
 .hero-new-cta {
@@ -135,11 +103,201 @@
   color: var(--accent);
 }
 
+/* Carousel */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-carousel-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-carousel-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 100%;
+  height: clamp(440px, 60vh, 560px);
+  display: flex;
+  align-items: center;
+  padding: 40px max(64px, calc((100% - 1200px) / 2)) 56px;
+  overflow: hidden;
+}
+
+.hero-carousel-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-carousel-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.hero-carousel-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  text-align: left;
+}
+
+.hero-carousel-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--bg-card-alpha);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-carousel-label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero-carousel-title {
+  margin: 0;
+  color: var(--text-h);
+  font-family: var(--heading);
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.hero-carousel-title span {
+  display: block;
+  color: var(--accent);
+}
+
+.hero-carousel-description {
+  max-width: 40ch;
+  margin: 14px 0 0;
+  color: var(--text-h);
+  opacity: 0.86;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.55;
+}
+
+.hero-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-card-alpha);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-h);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  z-index: 2;
+}
+
+.hero-carousel:hover .hero-carousel-btn,
+.hero-carousel:focus-within .hero-carousel-btn {
+  opacity: 1;
+}
+
+.hero-carousel-btn:hover {
+  background: var(--bg-card-alpha-hover);
+  border-color: var(--border-hover);
+}
+
+.hero-carousel-prev { left: 16px; }
+.hero-carousel-next { right: 16px; }
+
+.hero-carousel-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-card-alpha);
+  border: 1px solid var(--border-faint);
+  backdrop-filter: blur(8px);
+  z-index: 2;
+}
+
+.hero-carousel-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-carousel-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text);
+  opacity: 0.45;
+  transition: all 0.25s ease;
+}
+
+.hero-carousel-dot.active::before {
+  width: 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .hero-carousel-btn {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel-track {
+    transition: none;
+  }
+}
+
 /* Benefit cards */
 .hero-benefit-cards {
   display: flex;
   gap: 12px;
   justify-content: center;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 40px;
 }
 
 .hero-benefit-card {
@@ -155,6 +313,18 @@
   flex: 1;
   backdrop-filter: blur(10px);
   transition: all 0.25s ease;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.hero-benefit-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.3);
 }
 
 .hero-benefit-card:hover {
@@ -195,28 +365,60 @@
   line-height: 1.4;
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
-  .hero-new {
-    padding: 64px 32px 48px;
+  .hero-carousel-slide {
+    height: clamp(420px, 54vh, 500px);
+    padding: 32px 56px 52px;
   }
-  .hero-new-title {
-    font-size: 48px;
+
+  .hero-carousel-copy {
+    max-width: 440px;
   }
 }
 
+/* Responsive */
 @media (max-width: 768px) {
   .hero-new {
-    padding: 52px 20px 40px;
+    padding: 0 0 32px;
   }
 
-  .hero-new-title {
-    font-size: 36px;
-    letter-spacing: -1px;
+  .hero-carousel-slide {
+    height: clamp(480px, 70vh, 560px);
+    align-items: flex-end;
+    justify-content: center;
+    padding: 24px 20px 58px;
   }
 
-  .hero-new-desc {
-    font-size: 15px;
+  .hero-carousel-media img {
+    object-position: center top;
+  }
+
+  .hero-carousel-copy {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-carousel-title {
+    font-size: clamp(1.75rem, 6.5vw, 2.35rem);
+  }
+
+  .hero-carousel-description {
+    margin: 10px auto 0;
+    font-size: 0.92rem;
+  }
+
+  .hero-carousel-btn {
+    top: 34%;
+    width: 36px;
+    height: 36px;
+    opacity: 0.9;
+  }
+
+  .hero-carousel-prev { left: 10px; }
+  .hero-carousel-next { right: 10px; }
+
+  .hero-new-content {
+    padding: 20px 20px 0;
   }
 
   .hero-new-cta {
@@ -226,6 +428,7 @@
 
   .hero-benefit-cards {
     gap: 8px;
+    padding: 0 20px;
   }
 
   .hero-benefit-card {
@@ -251,25 +454,34 @@
 }
 
 @media (max-width: 480px) {
-  .hero-new {
-    padding: 40px 16px 32px;
+  .hero-new-content {
+    padding: 16px 16px 0;
   }
 
-  .hero-new-title {
-    font-size: 28px;
-    letter-spacing: -0.5px;
+  .hero-carousel-slide {
+    height: 490px;
+    padding: 20px 16px 54px;
   }
 
-  .hero-new-desc {
-    font-size: 14px;
-    margin-bottom: 24px;
+  .hero-carousel-label {
+    margin-bottom: 10px;
+    font-size: 0.66rem;
+    padding: 5px 11px;
+  }
+
+  .hero-carousel-description {
+    font-size: 0.86rem;
   }
 
   .hero-new-cta {
     width: 100%;
     justify-content: center;
     padding: 14px 20px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
+  }
+
+  .hero-benefit-cards {
+    padding: 0 16px;
   }
 
   .hero-benefit-card {
@@ -291,4 +503,56 @@
   .hero-benefit-sub {
     display: none;
   }
+}
+
+/* Warranty modal */
+.hero-new .brand-modal-body {
+  gap: 8px;
+  padding: 8px 20px 20px;
+}
+
+/* Warranty modal terms */
+.warranty-term {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-tint-4);
+  border: 1px solid var(--border-faint);
+  animation: bikeCardIn 0.3s ease both;
+}
+
+.warranty-term:hover {
+  background: rgba(var(--accent-rgb), 0.1);
+  border-color: rgba(var(--accent-rgb), 0.2);
+}
+
+.warranty-term-num {
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.warranty-term-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.warranty-tagline {
+  text-align: center;
+  padding: 16px 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.3px;
 }
